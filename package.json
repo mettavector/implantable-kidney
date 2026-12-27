@@ -1,0 +1,29 @@
+{
+  "name": "nephron-implant-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive, educational model of an experimental implantable bioartificial kidney.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://mettavector.github.io/implantable-kidney/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mettavector/implantable-kidney.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node build.mjs --check",
+    "example": "node examples/filtration.mjs",
+    "test": "node test/balance.mjs && node test/heartbeat.mjs && node test/pressure.mjs && node test/traces.mjs",
+    "test:browser": "node test/story-browser.mjs && node test/story-browser.mjs --reduced && node test/heartbeat-browser.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

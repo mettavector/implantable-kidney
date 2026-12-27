@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#041917">
+<meta name="description" content="Learn what chronic kidney disease means, compare care for kidney failure and explore how an experimental bioartificial kidney could work in a 3D model.">
+<title>Inside an implantable kidney · Nephron</title>
+<style>/*STYLE*/</style></head>
+<body>
+<noscript><p style="max-width:56em;margin:1em auto;padding:var(--bar) 1em 0">You can read the introduction below. Turn on JavaScript to see the moving models and use the interactive lab.</p><style>.tourStage,.chapterRail,.labLink,.follow,.tourLinks,.workbench{display:none!important}.chapters{padding-top:0!important}.chapter{min-height:0!important;padding-block:4rem!important}</style></noscript>
+<main id="lab">
+<div class="intro"><div><h2 class="labTitle">Follow a <em>heartbeat.</em></h2><p>Select Implant to look inside, then try Less filtration.</p></div><span class="status">Experimental concept</span></div>
+<div class="workbench">
+<section class="view" aria-label="Anatomical model">
+<div class="switch" role="group" aria-label="Choose a view">
+<button data-view="body" aria-pressed="true">Body</button>
+<button data-view="kidney">Kidney</button>
+<button data-view="implant">Implant</button>
+<button data-view="filter">Filter</button>
+<button data-view="cells">Cells</button>
+</div>
+<div id="scene"><canvas id="anatomy" tabindex="0" aria-label="Rotatable anatomy. Drag or use arrow keys to turn. Scroll down over the model or press plus to move into the implant. Press Home for a front view."></canvas><div class="pins" aria-label="Identify structures"></div><div id="fallback" hidden></div></div>
+<div class="split" id="split"><span class="noFlow">No pressure difference · Flow stopped</span><div class="splabel"><i></i>Waste per pass</div><div><strong id="captured"></strong> filtered</div><div><strong id="retained"></strong> stays in blood</div></div>
+<div class="tools"><span id="hint">Drag to rotate · Scroll in to explore</span><div class="toolsBtns">
+<button id="pause" aria-label="Pause particles"><svg viewBox="0 0 18 18"><path d="M6 4V14M12 4V14" stroke-width="3.2"/></svg></button>
+<button id="center" aria-label="Recenter current view"><svg viewBox="0 0 18 18"><path d="M3 7V3H7M11 3H15V7M3 11V15H7M11 15H15V11"/><circle cx="9" cy="9" r="2.2"/></svg></button>
+<button id="out" aria-label="Zoom out"><svg viewBox="0 0 18 18"><path d="M3 9H15"/></svg></button>
+<button id="closer" aria-label="Zoom in"><svg viewBox="0 0 18 18"><path d="M3 9H15M9 3V15"/></svg></button>
+</div></div>
+<div class="callout"><div aria-live="polite"><h2 id="calltitle">Where does the implant connect?</h2><p id="callbody">It takes blood from a pelvic artery, returns it through a vein and sends the remaining fluid to the bladder.</p></div><button id="next">Open implant</button></div>
+</section>
+<section class="labpanel" aria-label="Model controls">
+<div class="head2"><div><h2>Flow lab</h2><span>Simulation only</span></div><button type="button" id="reset" aria-label="Reset simulation and view">Reset</button></div>
+<details class="settings"><summary>Can software set these values?</summary><div><p>The published design uses the heart’s pressure to drive filtration and living cells to reclaim water. The reports linked here describe no onboard software control for these three values.</p><p>A sensor could measure a change. To adjust flow, software would also need something physical it can move or drive. UCSF describes self-monitoring and regulation as goals.</p><a href="https://pharm.ucsf.edu/kidney/device" target="_blank" rel="noopener">UCSF design overview</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13134794/" target="_blank" rel="noopener">Research review</a></div></details>
+<div class="scenarios" role="group" aria-label="Experiments"><button data-try="base" aria-pressed="true">Baseline</button><button data-try="low">Less filtration</button><button data-try="dry">Less recovery</button></div>
+<div id="sliders"></div>
+<div class="totals"><div><span>Mean filtered</span><div><b id="fil"></b> mL/min</div></div><div><span>To bladder</span><div><b id="liters"></b> L/day</div></div></div>
+<div class="balance"><div class="row"><span>Waste after 24 h</span><strong id="waste"></strong></div>
+<div id="trace"></div><div id="balanceNote"></div></div>
+</section>
+</div>
+<section id="studies" aria-label="Interactive research notes"></section>
+<details class="method"><summary>How do these controls work?</summary>
+<div><p><strong>Mean blood pressure drop</strong> is the difference between the two ends of a blood channel. In this example, dividing 80 mmHg by a fixed resistance of 0.20 mmHg per (mL/min) gives 400 mL/min. The area stays fixed, so average cell speed scales with flow. These are illustrative mean values. They are separate from a blood pressure cuff reading and from pressure across the filter. <a href="https://www.ncbi.nlm.nih.gov/books/NBK54112/" target="_blank" rel="noopener">How pressure and flow relate</a></p><p><strong>One heartbeat.</strong> The model uses a smooth arterial pressure pulse. It rises during ejection, dips when the aortic valve closes and tapers toward the diastolic value. Its average matches the resting pressure estimate. The animated markers and blood cells follow the pressure difference along the channel. For a simple illustration, the filtered stream and return water follow the same timing. An actual device may damp or delay these changes. Daily totals use the mean over a cycle. The ¼ speed button changes playback only.</p>
+<p>In Pressure drop mode we scale the baseline pulse around the selected mean. These values describe the difference along the channel. The 2018 study used animal pressure measurements to drive a time-varying simulation of the blood path. Our wave illustrates that idea and uses a different, simplified model. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5809289/" target="_blank" rel="noopener">Implant study</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK493197/" target="_blank" rel="noopener">Arterial recoil</a></p>
+<p>The membrane is designed to retain blood cells and large proteins while smaller molecules pass. The tubule cells aim to return water and salts to blood. The model enlarges these structures. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4983406/" target="_blank" rel="noopener">Silicon membrane research</a> · <a href="https://pharm.ucsf.edu/kidney/device" target="_blank" rel="noopener">Filter and cell design</a> · <a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work" target="_blank" rel="noopener">How kidneys work</a></p><p>The model divides the incoming waste into 400 equal portions. Gold particles are visible only inside the open implant. Small particles stay with blood. The ones that cross the filter appear larger and move more slowly so you can see their path. Particle size and speed are illustrative. The percentages describe a full pass.</p><p>Imagine a 40 L tank with a well-mixed fictional waste. It starts with 1 unit per mL. The tank adds 10 units per minute, and clean water replaces all lost fluid. The filter passes this waste freely. The cells return water but none of this waste.</p>
+<p>Here you set the share of incoming blood volume that crosses the membrane as fluid. This is a simplified ratio for this model. In the body, the amount of fluid that crosses depends on the net pressure, the membrane area and how easily fluid can pass. Filtered fluid equals blood flow times the chosen share. Only the fraction that the cells leave behind goes to the bladder. These controls simplify a pressure-driven process. They do not describe a real implant’s settings.</p>
+<p>The cuff experiment uses an approximate resting mean and assumes a 5 mmHg return pressure. It ignores changes in resistance, pulse shape and pressure losses between the arm and the implant. The model cannot identify toxicity, predict human outcomes or guide treatment.</p></div></details>
+<footer><span>Original educational model · Simplified anatomy · No clinical use</span><a href="https://pharm.ucsf.edu/kidney/device" target="_blank" rel="noopener">UCSF device overview</a></footer>
+</main><script>/*SCRIPT*/</script></body></html>
