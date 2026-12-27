@@ -1,4 +1,5 @@
 // The paths are diagrams. Only the mean transit times come from the simulation.
+import { mountResearch } from './research.mjs'
 import { svgNode } from './svg.mjs'
 const $ = (id) => document.getElementById(id)
 const ink = '#186a5d'
@@ -43,14 +44,9 @@ function route(parallel) {
     state.classList.toggle('exited', done)
   }
 }
-export function studies() {
+export function studies(go) {
   const place = $('studies')
   place.innerHTML = `
- <div class="studyHead"><h2>What have researchers tested?</h2>
- <div class="studyNav" role="group" aria-label="Choose a study">
- <button data-study="routes" aria-controls="routes" aria-pressed="true">Flow paths</button>
- <button data-study="survival" aria-controls="survival" aria-pressed="false">Cell survival</button>
- <button data-study="prototype" aria-controls="prototype" aria-pressed="false">Whole device</button></div></div>
  <section id="routes" class="paper">
  <div><h3>How long does one platelet spend inside?</h3>
  <p>In a 2018 simulation, blood could split among 20 parallel channels or follow all 20 in sequence. The orange dot follows a platelet, a tiny part of blood that helps it clot.</p>
@@ -65,6 +61,17 @@ export function studies() {
  <p class="fine">The moving dots illustrate reported averages at a constant pace. Real platelet paths vary.</p></div>
  <details class="studyLimit"><summary>Does faster mean safer?</summary><p>Transit time alone can’t answer that. The study also estimated how much shear stress platelets experienced over time. The means were 2.8 and 10.4 Pa·s using the linear model. Channel dimensions and simulated flows differed between designs. The simulation omitted filtration through the walls, and it cannot establish clotting risk in people.</p></details>
  <div class="cite"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5809289/" target="_blank" rel="noopener">2018 · Journal of Biomechanics · Figures 6 and 7</a></div></section>
+ <section class="paper" id="membrane" hidden>
+ <div><h3>What got through the filter?</h3>
+ <p>A pilot study tested early silicon filters in six dogs. The researchers compared the concentration of albumin in filtered fluid with the concentration in blood plasma.</p>
+ <p>A higher ratio means the filter held back less albumin. The researchers saw tiny cracks in the membranes in the longer tests.</p></div>
+ <div class="studyChart protein"><h4>Albumin in filtered fluid compared with plasma</h4>
+ <div class="measure"><div class="row"><b>3–4 days</b><span>about 0.2–0.3</span></div><div class="ratio"><i style="left:20%;width:10%"></i></div></div>
+ <div class="measure"><div class="row"><b>5 and 8 days</b><span>about 0.5–0.7</span></div><div class="ratio"><i style="left:50%;width:20%"></i></div></div>
+ <div class="scale"><span>0 · None crosses</span><span>1 · Equal concentrations</span></div>
+ <p class="fine">The bands show approximate concentration ratios. They can’t tell us how much protein an animal lost in total.</p></div>
+ <details class="studyLimit"><summary>Do filters always crack after five days?</summary><p>No such threshold was established. The team tested different filters for different lengths of time in a small study without a control group. These findings describe that early design.</p></details>
+ <div class="cite"><a href="https://pubmed.ncbi.nlm.nih.gov/26978710/" target="_blank" rel="noopener noreferrer">2016 · First implantation of silicon filters</a></div></section>
  <section class="paper" id="survival" hidden>
  <div><h3>Did the implanted kidney cells survive?</h3>
  <p>Researchers placed human kidney tubule cells in small bioreactors inside pigs. They used a stain to count living cells after three or seven days.</p>
@@ -80,7 +87,7 @@ export function studies() {
    )
    .join('')}
  <p class="fine">Each bar spans 0–100%. The line shows one standard deviation on either side of the mean, in percentage points (pp).</p></div>
- <details class="studyLimit"><summary>Did they reclaim 90.3% of the water?</summary><p>That number counts living cells. To find out how much fluid they reclaimed, you would need to measure fluid volume on both sides. Select Whole device to see what the team reported in a separate experiment.</p></details>
+ <details class="studyLimit"><summary>Did they reclaim 90.3% of the water?</summary><p>That number counts living cells. To find out how much fluid they reclaimed, you would need to measure fluid volume on both sides. Choose Whole device and open the experiment to see what the team reported in a separate experiment.</p></details>
  <div class="cite"><a href="https://www.nature.com/articles/s41467-023-39888-2#Fig6" target="_blank" rel="noopener">2023 · Nature Communications · Figure 6</a></div></section>
  <section class="paper" id="prototype" hidden>
  <div><h3>Where did the filtered water go?</h3>
@@ -160,13 +167,5 @@ export function studies() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && running) stop()
   })
-  for (const b of place.querySelectorAll('[data-study]')) {
-    b.onclick = () => {
-      if (running) stop()
-      for (const c of place.querySelectorAll('[data-study]')) {
-        c.setAttribute('aria-pressed', c === b)
-        $(c.dataset.study).hidden = c !== b
-      }
-    }
-  }
+  return mountResearch(place, go, () => { if (running) stop() })
 }

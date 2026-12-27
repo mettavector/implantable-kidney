@@ -1,0 +1,96 @@
+How would a bioartificial kidney work?
+
+A three-minute conversation from Nephron
+Independent educational materials. This experimental implant is not available as a treatment.
+
+Start with the question that interests your audience. The numbered steps below are optional.
+
+1. Ask why this matters.
+
+When kidneys fail, waste and extra fluid can build up. Dialysis can remove some of that waste and fluid. Researchers are asking if an implant could do this work continuously inside the body. The model illustrates one approach.
+
+2. Trace the symbols.
+
+Ask someone to trace a red oval from the blood inlet to the blood return. Blood cells stay in that channel. Some dissolved waste also stays in the blood.
+
+The hollow blue circles represent water. A silicon filter would let some water and small waste molecules cross into a separate path. Living kidney cells would return much of the water and useful salts to the blood. Fluid left over would carry waste to the bladder. The yellow diamonds represent dissolved waste.
+
+The drawing enlarges the structures. Symbol counts and timing illustrate routes and do not measure flow or treatment performance.
+
+3. Ask what a test can tell us.
+
+In a study in pigs, about 90% of kidney cells counted after seven days were alive. Does this tell us how much water they returned?
+
+No. The researchers counted living cells. Fluid return requires a separate measurement. A report of a different, 72-hour test in a pig described over 90% of filtered fluid returning to the blood. The two percentages have different meanings. Neither establishes long-term safety or benefit in people.
+
+4. Leave room for a question.
+
+Which result would you want to see next? For example, how much waste leaves the body, how much useful protein remains in the blood, and how long does the device work? Find a question in the Research section and follow its source.
+
+Alternative text for the illustration
+
+Blood enters a channel and flows back to the body. Beneath the channel, the silicon filter on the left lets some water and small waste molecules through. Living cells on the right would return much of the water and useful salts to blood. Fluid carrying remaining filtered waste goes to the bladder.
+
+Silent animation transcript
+
+0 to 4 seconds. Blood keeps moving. Blood cells stay in their channel. Some waste travels on with the blood.
+4 to 8 seconds. Fluid crosses. Some water and small waste molecules pass through the silicon filter.
+8 to 12 seconds. Water returns. Living cells would return water and salts to the blood. Fluid left over carries waste to the bladder.
+
+Explore and check the sources
+
+Nephron
+https://mettavector.github.io/implantable-kidney/
+https://github.com/mettavector/implantable-kidney
+
+Established treatment choices for kidney failure
+https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/choosing-treatment
+
+The Kidney Project at UCSF on design and current status
+https://pharm.ucsf.edu/kidney/device
+https://pharm.ucsf.edu/kidney/device/faq
+
+Blood path simulation
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5809289/
+
+Early study of silicon filters
+https://pubmed.ncbi.nlm.nih.gov/26978710/
+
+Cell survival in pigs, Figure 6
+https://www.nature.com/articles/s41467-023-39888-2#Fig6
+
+Small combined prototype and proposed research plan, Figures 2 and 3
+https://pmc.ncbi.nlm.nih.gov/articles/PMC13134794/
+
+Official volunteer information
+https://pharm.ucsf.edu/kidney/team/work-with-us
+
+Reuse and credit
+
+Nephron is independent of UCSF and The Kidney Project. No endorsement is implied. The teaching materials are original Nephron work. The research papers and third-party illustrations retain their own terms. Where possible, we appreciate this credit.
+
+Adapted from Nephron, an independent explainer inspired by the research of The Kidney Project at UCSF.
+https://github.com/mettavector/implantable-kidney
+https://pharm.ucsf.edu/kidney
+
+MIT License
+
+Copyright (c) 2026 Nephron contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

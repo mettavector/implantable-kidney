@@ -170,8 +170,8 @@ try{(()=>{
  guide.open=false
  for(const a of document.querySelectorAll('a[href^="#"]'))ok(q(a.hash.slice(1)),'missing local link')
  if(q('studies')){
-  ok(q('studies').nextElementSibling.matches('details.method')&&document.querySelectorAll('[data-study]').length===3,'research section order')
-  for(const k of ['survival','prototype','routes']){
+  ok(q('studies').previousElementSibling.matches('details.method')&&q('studies').nextElementSibling.id==='help'&&document.querySelectorAll('[data-study]').length===4,'research section order')
+  for(const k of ['membrane','survival','prototype','routes']){
    document.querySelector('[data-study='+k+']').click()
    ok(!q(k).hidden&&q(k).querySelector('a[href^="https://"]'),'study panel '+k)
   }

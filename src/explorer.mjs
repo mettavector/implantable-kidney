@@ -114,6 +114,7 @@ function note(k) {
   $('calltitle').textContent = l[0]
   if (l[1] === filterKey || l[1] === cellKey) $('callbody').innerHTML = l[1]
   else $('callbody').textContent = l[1]
+  research.cueFor(k)
   next = l[2]
   $('next').textContent = l[3]
   if (k === 'outlet' && showing === 'bladder') {
@@ -302,7 +303,10 @@ $('center').onclick = () => view?.recenter()
 $('pause').onclick = () => setPaused(view?.isPlaying())
 $('closer').onclick = () => view?.zoom(-1)
 $('out').onclick = () => view?.zoom(1)
-studies()
+const research = studies((part, question) => {
+  go(part)
+  if (question === 'routes') note('inlet')
+})
 startStory()
 new ResizeObserver(trace).observe($('trace'))
 render(s)

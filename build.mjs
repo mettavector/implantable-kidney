@@ -16,11 +16,12 @@ function insert(text, marker, content) {
 // Also used by the optional browser test pages. Importing this module never
 // writes to disk or starts a server.
 export async function compose() {
-  const [base, story, labStyles, storyStyles, license, bundle] = await Promise.all([
+  const [base, story, labStyles, storyStyles, researchStyles, license, bundle] = await Promise.all([
     read('src/explorer.html'),
     read('src/story.html'),
     read('src/explorer.css'),
     read('src/story.css'),
+    read('src/research.css'),
     read('node_modules/three/LICENSE'),
     build({
       absWorkingDir: root,
@@ -37,7 +38,7 @@ export async function compose() {
   const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
   const notice = '/*! three\n' + license.replaceAll('*/', '* /') + ' */\n'
   let html = insert(base, main, story + '\n' + main)
-  html = insert(html, '/*STYLE*/', labStyles + '\n' + storyStyles)
+  html = insert(html, '/*STYLE*/', labStyles + '\n' + storyStyles + '\n' + researchStyles)
   html = insert(html, '/*SCRIPT*/', notice + script)
   assert(html.includes(license.trim()), 'Missing Three.js notice')
   assert(
